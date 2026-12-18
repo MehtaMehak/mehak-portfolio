@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+
+/*
+ * Design tokens — dark navy / charcoal theme with restrained blue accents.
+ * Every token below is exposed as a Tailwind utility (e.g. bg-surface, text-muted).
+ */
+@theme {
+  /* Typography */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Surfaces */
+  --color-background: #070b14;
+  --color-surface: #0b1220;
+  --color-surface-raised: #111a2c;
+  --color-border: #1c2940;
+  --color-border-strong: #2b3d5c;
+
+  /* Content */
+  --color-foreground: #e8eef8;
+  --color-muted: #93a1b8;
+
+  /* Accent */
+  --color-accent-300: #9dbeff;
+  --color-accent-400: #6d9eff;
+  --color-accent-500: #4a84f5;
+  --color-accent-600: #3568d4;
+
+  /* Motion — keep in sync with src/lib/motion.ts */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    min-height: 100dvh;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-accent-500) 35%, transparent);
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-400);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
